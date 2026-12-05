@@ -69,6 +69,14 @@ create policy votes_ins on votes for insert with check (
   and nominee <> coalesce((select name from profiles where user_id = auth.uid()), '')
   and exists (select 1 from event where stage = 'vote'));
 
+-- Table permissions (row-level security above decides what each row allows)
+grant usage on schema public to anon, authenticated;
+grant select on event to anon, authenticated;
+grant select, insert, update, delete on profiles to authenticated;
+grant select, insert, update on noms to authenticated;
+grant select, insert on votes to authenticated;
+revoke all on host_secret from anon, authenticated;
+
 -- Host functions (checked against the host passcode, first caller sets it)
 create or replace function host_check(code text) returns boolean
 language plpgsql security definer set search_path = public as $$
