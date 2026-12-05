@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gold Standard Awards — Year-End Team Awards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,500..900,100,1;1,9..144,500..900,100,1&family=DM+Sans:wght@400;500;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{--black:#0a0607;--ink:#150c0f;--card:#1c1115;--gold:#e9b949;--gold2:#fff1b8;--gold3:#a87a1a;--crimson:#c2152f;--crimson2:#7d0b1e;--text:#f6ecd6;--mute:#b9a98a;--ok:#6fd49b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--black);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;min-height:100%}
+body{background:radial-gradient(120% 60% at 50% -10%,#3a0f18 0%,#120709 55%,#050304 100%) fixed;overflow-x:hidden}
+h1,h2,h3,.disp{font-family:'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100,'WONK' 1;margin:0;line-height:1.05}
+.gold{background:linear-gradient(180deg,var(--gold2),var(--gold) 45%,var(--gold3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.beams{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.beam{position:absolute;top:-10%;width:34vmax;height:120vmax;background:linear-gradient(180deg,rgba(255,236,170,.22),rgba(255,236,170,0) 70%);clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);transform-origin:50% 0;animation:sway 9s ease-in-out infinite alternate;filter:blur(6px)}
+.beam.b1{left:-8vmax;--a:-12deg;--b:14deg}.beam.b2{right:-8vmax;--a:12deg;--b:-14deg;animation-delay:-4s}
+@keyframes sway{from{transform:rotate(var(--a))}to{transform:rotate(var(--b))}}
+.spark{position:absolute;color:var(--gold2);animation:tw 3s ease-in-out infinite;opacity:0}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:.9;transform:scale(1) rotate(45deg)}}
+#app{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 16px 80px}
+#app.wide{max-width:1000px}
+.brand{text-align:center;padding:14px 0 6px}
+.brand small{letter-spacing:.35em;text-transform:uppercase;color:var(--gold);font-size:11px;font-weight:700}
+.brand h1{font-size:clamp(34px,9vw,54px);font-style:italic;font-weight:800;margin-top:6px}
+.trophy{width:84px;height:100px;display:block;margin:0 auto 4px;filter:drop-shadow(0 0 18px rgba(233,185,73,.55))}
+.trophy .shine{animation:shine 3.2s ease-in-out infinite}
+@keyframes shine{0%{transform:translateX(-40px);opacity:0}30%,60%{opacity:.8}100%{transform:translateX(60px);opacity:0}}
+.card{background:linear-gradient(180deg,rgba(40,22,27,.92),rgba(24,13,17,.92));border:1px solid rgba(233,185,73,.28);border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 10px 40px rgba(0,0,0,.45)}
+.card h2{font-size:24px;font-style:italic}.card h3{font-size:20px;font-weight:700}
+.muted{color:var(--mute);font-size:14px;line-height:1.45}
+.pill{display:inline-block;padding:4px 12px;border-radius:99px;background:rgba(194,21,47,.2);color:#ff9aa8;border:1px solid rgba(194,21,47,.5);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.pill.g{background:rgba(233,185,73,.14);color:var(--gold);border-color:rgba(233,185,73,.4)}
+button,.btn{font:inherit;font-weight:700;border:0;border-radius:14px;padding:14px 20px;cursor:pointer;color:#20140a;background:linear-gradient(180deg,var(--gold2),var(--gold) 50%,var(--gold3));box-shadow:0 4px 18px rgba(233,185,73,.25);transition:transform .12s,filter .12s;min-height:48px}
+button:hover{filter:brightness(1.08)}button:active{transform:scale(.97)}
+button.red{background:linear-gradient(180deg,#e0344c,var(--crimson) 55%,var(--crimson2));color:#fff;box-shadow:0 4px 18px rgba(194,21,47,.35)}
+button.ghost{background:transparent;color:var(--gold);border:1px solid rgba(233,185,73,.5);box-shadow:none}
+button.sm{padding:8px 12px;min-height:36px;font-size:13px;border-radius:10px}
+button:disabled{opacity:.45;cursor:not-allowed}
+input,textarea,select{width:100%;font:inherit;color:var(--text);background:#0e0709;border:1px solid rgba(233,185,73,.3);border-radius:12px;padding:12px 14px;margin:6px 0;min-height:48px}
+textarea{min-height:76px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--gold);border-color:transparent}
+label{font-size:13px;font-weight:700;color:var(--gold);letter-spacing:.05em}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>.grow{flex:1;min-width:0}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:10px}
+.names button{background:#241419;color:var(--text);border:1px solid rgba(233,185,73,.3);box-shadow:none;font-weight:500}
+.names button:hover{background:#3a1d26}
+.opt{display:flex;gap:12px;align-items:center;padding:14px;border-radius:14px;margin:8px 0;background:#241419;border:2px solid transparent;cursor:pointer;min-height:54px}
+.opt.sel{border-color:var(--gold);background:#3a2410}
+.opt .dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--gold);flex:none;display:grid;place-items:center}
+.opt.sel .dot::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--gold)}
+.reason{font-style:italic;background:#241419;border-left:3px solid var(--crimson);padding:8px 12px;border-radius:8px;margin:6px 0;font-size:14px}
+.tabs{display:flex;gap:6px;justify-content:center;margin:10px 0;flex-wrap:wrap}
+.step{display:flex;gap:6px;justify-content:center;margin:10px 0}.step i{width:34px;height:5px;border-radius:5px;background:#3b2a2e}.step i.on{background:var(--gold)}
+.err{color:#ff9aa8;font-size:14px;margin:8px 0}.ok{color:var(--ok)}
+.cat-ed{display:flex;gap:8px;align-items:center}.cat-ed input{margin:3px 0}
+.bar{height:8px;border-radius:8px;background:#2b1a1f;overflow:hidden;margin:6px 0}.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--crimson),var(--gold))}
+/* reveal */
+#reveal{position:fixed;inset:0;z-index:50;background:radial-gradient(90% 70% at 50% 0%,#33101a,#060304 70%);display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4vw;overflow:hidden;cursor:pointer}
+#reveal.on{display:flex}
+#reveal .spot{position:absolute;left:50%;top:-10%;width:90vmin;height:130vh;transform:translateX(-50%);background:conic-gradient(from 180deg at 50% 0,transparent 160deg,rgba(255,238,180,.35) 175deg,rgba(255,238,180,.5) 180deg,rgba(255,238,180,.35) 185deg,transparent 200deg);filter:blur(8px);animation:flick 4s ease-in-out infinite}
+@keyframes flick{50%{opacity:.75}}
+#reveal .stage{position:relative;z-index:2;width:100%}
+#reveal .cat{font-size:clamp(26px,3.2vw,48px);letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:700}
+#reveal .big{font-size:clamp(46px,9vw,150px);font-style:italic;font-weight:900;margin:2vh 0}
+#reveal .award{font-size:clamp(34px,5.2vw,86px);font-style:italic;font-weight:800;margin:2vh 0}
+#reveal .hint{position:absolute;bottom:3vh;left:0;right:0;color:var(--mute);font-size:clamp(14px,1.6vw,22px);z-index:3}
+#reveal .cite{font-size:clamp(22px,2.9vw,46px);line-height:1.3;max-width:80vw;margin:2.5vh auto;font-family:'Fraunces',serif;font-style:italic}
+#reveal .meta{font-size:clamp(20px,2.4vw,38px);color:var(--gold2)}
+#reveal .why{font-size:clamp(17px,1.9vw,30px);color:var(--mute);max-width:70vw;margin:1.5vh auto}
+#reveal .drum{font-size:clamp(60px,12vw,200px);animation:thump .28s ease-in-out infinite alternate}
+@keyframes thump{from{transform:scale(1) rotate(-4deg)}to{transform:scale(1.15) rotate(4deg)}}
+.pop{animation:pop .9s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes pop{from{transform:scale(.2);opacity:0;filter:blur(10px)}to{transform:scale(1);opacity:1;filter:none}}
+.rtop{position:absolute;top:2vh;right:2vw;z-index:5;display:flex;gap:10px}
+#confetti{position:fixed;inset:0;z-index:60;pointer-events:none}
+/* certificate */
+.cert-wrap{padding:10px 0}
+.cert{position:relative;background:#fffaf0;color:#2a1a0a;aspect-ratio:1.414/1;width:100%;padding:5% 6%;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;border:2px solid #b8892b;outline:6px double #b8892b;outline-offset:-22px;box-shadow:0 20px 60px rgba(0,0,0,.6);background-image:radial-gradient(circle at 50% 40%,#fffdf6,#f6e9c8);margin:14px 0;overflow:hidden}
+.cert .corner{position:absolute;font-size:3.5vw;color:#b8892b}
+.cert .k{letter-spacing:.4em;text-transform:uppercase;font-size:clamp(8px,1.3vw,14px);color:#8a5d10;font-weight:700}
+.cert h2{font-size:clamp(20px,4.6vw,50px);font-style:italic;font-weight:800;color:#8e1022;margin:1% 0}
+.cert .script{font-family:'Pinyon Script',cursive;font-size:clamp(14px,2vw,22px);color:#6b4a1a}
+.cert .nm{font-family:'Fraunces',serif;font-size:clamp(28px,6.6vw,74px);font-style:italic;font-weight:900;color:#1a0f05;margin:1% 0;border-bottom:2px solid #b8892b;padding:0 5% 1%}
+.cert .ct{font-style:italic;font-size:clamp(11px,1.8vw,20px);max-width:80%;line-height:1.4;margin:2% 0;font-family:'Fraunces',serif}
+.cert .ft{font-size:clamp(9px,1.3vw,14px);color:#6b4a1a;margin-top:1%}
+.cert .seal{position:absolute;right:7%;bottom:9%;width:9%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a0,#d4a63a 60%,#8a5d10);display:grid;place-items:center;color:#7a1020;font-size:3vw;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+@media print{
+ @page{size:A4 landscape;margin:0}
+ html,body{background:#fff!important}.beams,.noprint,#reveal,#confetti{display:none!important}
+ #app{max-width:none;padding:0}.cert{box-shadow:none;margin:0;width:297mm;height:210mm;aspect-ratio:auto;page-break-after:always}
+}
+@media (prefers-reduced-motion:reduce){.beam,.spark,.trophy .shine,#reveal .spot,#reveal .drum{animation:none}}
+</style>
+</head>
+<body>
+<div class="beams" aria-hidden="true"><div class="beam b1"></div><div class="beam b2"></div></div>
+<div id="app"><div class="brand"><small>Loading the red carpet…</small></div></div>
+<div id="reveal"></div>
+<canvas id="confetti"></canvas>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script>
+(async function(){
+const $ = s => document.querySelector(s);
+const app = $('#app');
+function h(tag, props, ...kids){
+  const e = document.createElement(tag);
+  for (const k in (props||{})) {
+    const v = props[k];
+    if (k==='class') e.className = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (k==='value') e.value = v;
+    else if (v===true) e.setAttribute(k,'');
+    else if (v!==false && v!=null) e.setAttribute(k, v);
+  }
+  for (const kid of kids.flat(9)) { if (kid==null||kid===false) continue; e.append(kid.nodeType?kid:document.createTextNode(kid)); }
+  return e;
+}
+(function(){const b=$('.beams');for(let i=0;i<22;i++){const s=h('span',{class:'spark'},'✦');s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.fontSize=(8+Math.random()*16)+'px';s.style.animationDelay=(Math.random()*5)+'s';s.style.animationDuration=(2+Math.random()*3)+'s';b.append(s);}})();
+
+const STARTERS = ['Most likely to reply-all','Chai break champion','Best excuse for a late meeting','Meeting MVP','Calm in chaos','Best desk snacks'];
+const S = { uid:null, host:false, code:'', ev:null, noms:[], votes:[], me:null, voted:{}, pick:{}, mode:null, draft:null, msg:'', loaded:false, cert:null, hostLogin:false };
+const clean = s => String(s||'').replace(/\s+/g,' ').trim();
+const eligible = idx => { const set=new Set(); for(const n of S.noms) if(n.cat===idx) set.add(n.nominee); return [...set].filter(n=>n!==S.me).sort(); };
+
+let sb;
+try { sb = supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY); } catch(e){ app.replaceChildren(card(h('p',{class:'err'},'Could not start. Check config.js.'))); return; }
+function brand(){ return h('div',{class:'brand'}, trophy(), h('small',{},'The'), h('h1',{class:'gold'}, (S.ev&&S.ev.name)||'Gold Standard Awards')); }
+function card(...k){ return h('div',{class:'card'},...k); }
+function trophy(){
+  const w = document.createElement('div'); w.innerHTML = `<svg class="trophy" viewBox="0 0 84 100" aria-hidden="true"><defs><linearGradient id="tg" x1="0" x2="1"><stop offset="0" stop-color="#a87a1a"/><stop offset=".35" stop-color="#fff1b8"/><stop offset=".7" stop-color="#e9b949"/><stop offset="1" stop-color="#8a5d10"/></linearGradient><clipPath id="tc"><path d="M18 8h48v22c0 16-10 26-24 28C28 56 18 46 18 30z"/></clipPath></defs><path d="M18 8h48v22c0 16-10 26-24 28C28 56 18 46 18 30z" fill="url(#tg)"/><path d="M18 14H6c0 16 6 24 16 26M66 14h12c0 16-6 24-16 26" fill="none" stroke="url(#tg)" stroke-width="5" stroke-linecap="round"/><rect x="38" y="56" width="8" height="18" fill="url(#tg)"/><path d="M26 74h32l4 8H22z" fill="url(#tg)"/><rect x="18" y="82" width="48" height="12" rx="3" fill="#c2152f"/><rect x="24" y="86" width="36" height="3" rx="1.5" fill="#fff1b8" opacity=".8"/><g clip-path="url(#tc)"><rect class="shine" x="10" y="0" width="14" height="70" fill="#fff" opacity=".7" transform="skewX(-20)"/></g></svg>`;
+  return w.firstChild;
+}
+function stagePill(st){ const t={setup:'Setting up',nominate:'Nominations open',vote:'Voting open',reveal:'Awards night'}[st]||''; return h('span',{class:'pill'},t); }
+
+// ---------- data ----------
+async function refresh(){
+  const [e,n,p,v] = await Promise.all([
+    sb.from('event').select('*').eq('id',1).maybeSingle(),
+    sb.from('noms').select('*'),
+    sb.from('profiles').select('name').eq('user_id',S.uid).maybeSingle(),
+    sb.from('votes').select('cat,nominee')
+  ]);
+  S.ev = e.data||null;
+  S.noms = (n.data||[]).map(r=>({id:r.id,by:r.author,cat:r.cat,nominee:r.nominee,reason:r.reason,t:Date.parse(r.created)||0}));
+  S.me = p.data?p.data.name:null;
+  S.voted = {}; (v.data||[]).forEach(r=>S.voted[r.cat]=r.nominee);
+  if (S.host && !revealOn()) {
+    const t = await sb.rpc('host_tally',{code:S.code});
+    S.votes = (t.data||[]).flatMap(r=>Array.from({length:Number(r.n)},()=>({cat:r.cat,nominee:r.nominee})));
+    const c = await sb.rpc('host_vote_count',{code:S.code}); S.voteTotal = Number(c.data||0);
+  }
+  S.loaded = true;
+  render();
+}
+const revealOn = () => $('#reveal').classList.contains('on');
+async function hostSave(patch){ const r = await sb.rpc('host_save',{code:S.code,patch}); if(r.error||!r.data){S.msg='Save failed — wrong host passcode or network problem.';render();return false;} await refresh(); return true; }
+
+// ---------- boot ----------
+let ses = (await sb.auth.getSession()).data.session;
+if (!ses) { const r = await sb.auth.signInAnonymously(); if(r.error){ app.replaceChildren(brand(),card(h('h2',{},'Almost there'),h('p',{class:'err'},'Anonymous sign-in is off. In Supabase: Authentication → Sign In / Providers → enable “Allow anonymous sign-ins”.'))); return; } ses=r.data.session; }
+S.uid = ses.user.id;
+try { const c=sessionStorage.getItem('hostcode'); if(c && (await sb.rpc('host_check',{code:c})).data){ S.code=c; S.host=true; } } catch(e){}
+if (location.hash.startsWith('#cert-')) { const [,c,w]=location.hash.split('-'); S.cert={cat:+c,w:+w||0}; }
+await refresh();
+setInterval(()=>{ if(!document.hidden && !revealOn() && !S.busyReveal) refresh().catch(()=>{}); }, 5000);
+
+// ---------- render ----------
+let pending=false;
+function render(){
+  const a=document.activeElement;
+  if (a && app.contains(a) && /INPUT|TEXTAREA|SELECT/.test(a.tagName) && !S.forceRender){ pending=true; return; }
+  pending=false;
+  if (S.cert) return renderCert();
+  app.className='';
+  const kids=[brand()];
+  if (S.msg) kids.push(h('div',{class:'err'},S.msg));
+  if (!S.loaded) kids.push(card(h('p',{class:'muted'},'Warming up the spotlights…')));
+  else if (S.hostLogin && !S.host) kids.push(hostLogin());
+  else if (S.host && S.mode!=='guest') kids.push(...hostUI());
+  else kids.push(...guestUI());
+  app.replaceChildren(...kids);
+}
+const rr = () => { S.forceRender=1; render(); S.forceRender=0; };
+app.addEventListener('focusout',()=>setTimeout(()=>{ if(pending && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||'')) render(); },150));
+
+function hostLogin(){
+  const inp=h('input',{type:'password',placeholder:'Host passcode'}); const err=h('div',{class:'err'});
+  const go=h('button',{onclick:async()=>{
+    const c=inp.value; if(!c) return;
+    const r=await sb.rpc('host_check',{code:c});
+    if(r.data){ S.code=c; S.host=true; S.hostLogin=false; sessionStorage.setItem('hostcode',c); S.msg=''; await refresh(); rr(); }
+    else err.textContent='That passcode doesn’t match.';
+  }},'Enter as host');
+  return card(h('h2',{class:'gold'},'Host entrance'), h('p',{class:'muted'},S.ev?'Enter the host passcode.':'First time? The passcode you choose now becomes the host passcode. Remember it!'), inp, err, h('div',{class:'row'},go,h('button',{class:'ghost',onclick:()=>{S.hostLogin=false;rr();}},'Back')));
+}
+const hostLink = () => (S.host||S.hostLogin)?null:h('p',{style:'text-align:center;margin-top:30px'},h('a',{href:'#',style:'color:var(--mute);font-size:13px',onclick:e=>{e.preventDefault();S.hostLogin=true;rr();}},'I’m the host'));
+
+// =============== GUEST ===============
+function guestUI(){
+  const ev=S.ev;
+  if(!ev || ev.stage==='setup' || !(ev.people||[]).length) return [card(h('h2',{class:'gold'},'Doors open soon'),h('p',{class:'muted'},'The host is still getting the stage ready. This page refreshes by itself.'),S.host?backToHost():null),hostLink()];
+  const out=[]; if(S.host) out.push(backToHost());
+  if(!S.me || !ev.people.includes(S.me) || S.changeName){ out.push(namePicker(ev),hostLink()); return out; }
+  out.push(h('div',{class:'row',style:'justify-content:space-between'}, stagePill(ev.stage), h('span',{class:'muted'},'Hi ',h('b',{},S.me),' · ',h('a',{href:'#',style:'color:var(--gold)',onclick:e=>{e.preventDefault();S.changeName=true;rr();}},'not you?'))));
+  if(ev.stage==='nominate') out.push(...nominateUI(ev)); else if(ev.stage==='vote') out.push(...voteUI(ev)); else out.push(...afterUI(ev));
+  out.push(hostLink());
+  return out;
+}
+function backToHost(){ return h('button',{class:'ghost sm noprint',onclick:()=>{S.mode=null;rr();}},'← Back to host controls'); }
+function namePicker(ev){
+  const q=h('input',{placeholder:'Search your name…',type:'search'}); const grid=h('div',{class:'names'});
+  const draw=()=>grid.replaceChildren(...ev.people.filter(p=>p.toLowerCase().includes(q.value.toLowerCase())).map(p=>h('button',{onclick:async()=>{
+    const r=await sb.from('profiles').upsert({user_id:S.uid,name:p});
+    if(r.error){S.msg='Could not save your name.';} else {S.me=p;S.changeName=false;S.msg='';}
+    rr();
+  }},p)));
+  q.addEventListener('input',draw); draw();
+  return card(h('h2',{class:'gold'},'Who are you tonight?'),h('p',{class:'muted'},'Tap your own name. Votes are anonymous — the host only sees totals.'),q,grid);
+}
+function nominateUI(ev){
+  const mine={}; S.noms.filter(n=>n.by===S.uid).forEach(n=>mine[n.cat]=n);
+  const done=ev.categories.filter((_,i)=>mine[i]).length;
+  const out=[h('div',{class:'step'},ev.categories.map((_,i)=>h('i',{class:mine[i]?'on':''}))),h('p',{class:'muted',style:'text-align:center'},`${done} of ${ev.categories.length} nominated. Pick a colleague (never yourself!) and give one short, kind reason.`)];
+  ev.categories.forEach((cat,i)=>{
+    const sel=h('select',{},h('option',{value:''},'Choose a colleague…'),ev.people.filter(p=>p!==S.me).map(p=>h('option',{value:p,selected:mine[i]&&mine[i].nominee===p},p)));
+    const ta=h('textarea',{maxlength:'140',placeholder:'One short reason (max 140 characters)…'}); ta.value=mine[i]?mine[i].reason:'';
+    const cnt=h('span',{class:'muted'},ta.value.length+'/140'); ta.addEventListener('input',()=>cnt.textContent=ta.value.length+'/140');
+    const note=h('span',{class:'muted'},mine[i]?'✓ Saved — you can still change it':'');
+    const btn=h('button',{class:'sm',onclick:async()=>{
+      const nominee=sel.value,reason=clean(ta.value);
+      if(!nominee) return note.replaceChildren('Pick someone first.');
+      if(nominee===S.me) return note.replaceChildren('You can’t nominate yourself.');
+      if(!reason) return note.replaceChildren('Add a short reason.');
+      btn.disabled=true;
+      const r=await sb.from('noms').upsert({author:S.uid,cat:i,nominee,reason:reason.slice(0,140)},{onConflict:'author,cat'});
+      if(r.error){note.textContent='Could not save: '+r.error.message;btn.disabled=false;return;}
+      note.textContent='✓ Saved'; note.className='ok'; btn.disabled=false; refresh();
+    }},mine[i]?'Update':'Nominate');
+    out.push(card(h('h3',{class:'gold'},cat),sel,ta,h('div',{class:'row',style:'justify-content:space-between'},h('div',{},cnt,' ',note),btn)));
+  });
+  return out;
+}
+function voteUI(ev){
+  const out=[h('p',{class:'muted',style:'text-align:center'},'One vote per category. Not for yourself. Totally anonymous. Once locked in, it can’t be changed.')];
+  const total=ev.categories.length,got=ev.categories.filter((_,i)=>S.voted[i]!=null).length;
+  out.push(h('div',{class:'step'},ev.categories.map((_,i)=>h('i',{class:S.voted[i]!=null?'on':''}))));
+  ev.categories.forEach((cat,i)=>{
+    const c=card(h('h3',{class:'gold'},cat));
+    if(S.voted[i]!=null){c.append(h('p',{class:'ok'},'✓ Vote locked in. Shhh, it’s a secret!'));out.push(c);return;}
+    const noms=eligible(i);
+    if(!noms.length){c.append(h('p',{class:'muted'},'No nominees in this category.'));out.push(c);return;}
+    noms.forEach(n=>c.append(h('div',{class:'opt'+(S.pick[i]===n?' sel':''),onclick:()=>{S.pick[i]=n;rr();}},h('span',{class:'dot'}),h('span',{},n))));
+    const err=h('div',{class:'err'});
+    c.append(err,h('button',{disabled:!S.pick[i],onclick:async()=>{
+      const nominee=S.pick[i]; if(!nominee||nominee===S.me) return;
+      const r=await sb.from('votes').insert({cat:i,nominee});
+      if(r.error && r.error.code!=='23505'){err.textContent='Could not cast vote: '+r.error.message;return;}
+      await refresh();
+    }},'Lock in my vote'));
+    out.push(c);
+  });
+  if(got===total) out.push(card(h('h2',{class:'gold'},'All votes in! 🏆'),h('p',{class:'muted'},'Now wait for the big reveal.')));
+  return out;
+}
+function afterUI(ev){
+  const res=ev.results||{}; const mineWins=[];
+  Object.keys(res).forEach(k=>(res[k].winners||[]).forEach((w,wi)=>{if(w===S.me)mineWins.push([+k,wi]);}));
+  const out=[card(h('h2',{class:'gold'},'Eyes on the big screen! ✨'),h('p',{class:'muted'},'Winners appear here once the host has announced them.'))];
+  const shown=Object.keys(res).sort((a,b)=>a-b);
+  if(mineWins.length) out.push(card(h('h3',{class:'gold'},'🎉 You won!'),mineWins.map(([c,w])=>h('p',{},h('button',{class:'sm',onclick:()=>openCert(c,w)},'Open certificate: '+ev.categories[c])))));
+  if(shown.length){
+    out.push(card(h('h3',{},'Announced so far'),shown.map(k=>h('p',{},h('b',{class:'gold'},ev.categories[k]),': ',res[k].winners.join(' & ')))));
+    out.push(card(h('p',{class:'muted'},'Open any certificate:'),shown.flatMap(k=>res[k].winners.map((w,wi)=>h('button',{class:'ghost sm',style:'margin:4px',onclick:()=>openCert(+k,wi)},w+' — '+ev.categories[k])))));
+  }
+  return out;
+}
+
+// =============== HOST ===============
+async function ai(payload){
+  const r=await fetch('/api/ai',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload)});
+  const j=await r.json(); if(!r.ok) throw new Error(j.error||'AI error'); return j.text;
+}
+function draftInit(){ if(S.draft) return; const ev=S.ev; S.draft={name:(ev&&ev.name)||'',cats:(ev&&ev.categories&&ev.categories.length&&ev.categories.slice())||STARTERS.slice(),people:((ev&&ev.people)||[]).join('\n'),team:''}; }
+function hostUI(){
+  const ev=S.ev; const st=ev?ev.stage:'setup';
+  if(!ev||st==='setup') return hostSetup();
+  const out=[h('div',{class:'row',style:'justify-content:space-between'},stagePill(st),h('button',{class:'ghost sm',onclick:()=>{S.mode='guest';rr();}},'Switch to guest view'))];
+  out.push(card(h('h3',{},'Share one link'),h('p',{class:'muted'},'Send everyone this page’s web address. They tap their name and go.')));
+  if(st==='nominate') out.push(...hostReview(ev)); if(st==='vote') out.push(...hostVoting(ev)); if(st==='reveal') out.push(...hostReveal(ev));
+  return out;
+}
+function hostSetup(){
+  draftInit(); const D=S.draft; const out=[];
+  const nameIn=h('input',{placeholder:'e.g. Acme Year-End Awards 2026',value:D.name,maxlength:'60'}); nameIn.addEventListener('input',()=>D.name=nameIn.value);
+  const list=h('div',{});
+  const countEl=h('div',{class:'muted'});
+  const count=()=>{countEl.textContent=D.cats.length+' categories (need 5 to 8)';countEl.style.color=(D.cats.length>=5&&D.cats.length<=8)?'':'#ff9aa8';};
+  const drawCats=()=>list.replaceChildren(...D.cats.map((c,i)=>{const inp=h('input',{value:c,maxlength:'60'});inp.addEventListener('input',()=>D.cats[i]=inp.value);return h('div',{class:'cat-ed'},inp,h('button',{class:'ghost sm',onclick:()=>{D.cats.splice(i,1);drawCats();count();}},'✕'));}));
+  const add=h('button',{class:'ghost sm',onclick:()=>{if(D.cats.length<8){D.cats.push('');drawCats();count();}}},'+ Add category');
+  const reset=h('button',{class:'ghost sm',onclick:()=>{D.cats=STARTERS.slice();drawCats();count();}},'Use starter set');
+  const team=h('input',{placeholder:'Describe your team in one line, e.g. “12 sleepy engineers who live on biscuits”',maxlength:'160',value:D.team}); team.addEventListener('input',()=>D.team=team.value);
+  const aiNote=h('div',{class:'muted'});
+  const aiBtn=h('button',{class:'sm red',onclick:async()=>{
+    if(!clean(D.team)) return aiNote.replaceChildren('Describe your team first.');
+    aiBtn.disabled=true; aiNote.textContent='Writing categories…';
+    try{
+      const t=await ai({kind:'cats',team:clean(D.team),keep:D.cats.filter(clean)});
+      const fresh=t.split('\n').map(s=>s.replace(/^[\s\-\d.*"“]+|["”]+$/g,'').trim()).filter(Boolean).slice(0,4);
+      const room=8-D.cats.length;
+      if(room<=0) aiNote.textContent='You already have 8. Ideas: '+fresh.join(' · ');
+      else{D.cats.push(...fresh.slice(0,room));aiNote.textContent='Added '+Math.min(room,fresh.length)+' suggestions ✨';drawCats();count();}
+    }catch(e){aiNote.textContent='AI unavailable ('+e.message+').';}
+    aiBtn.disabled=false;
+  }},'✨ Suggest categories with AI');
+  const ppl=h('textarea',{placeholder:'Paste team names — one per line (or separated by commas)',style:'min-height:150px'}); ppl.value=D.people; ppl.addEventListener('input',()=>D.people=ppl.value);
+  const err=h('div',{class:'err'});
+  const go=h('button',{class:'red',onclick:async()=>{
+    const cats=D.cats.map(clean).filter(Boolean),people=[...new Set(D.people.split(/[\n,;]+/).map(clean).filter(Boolean))];
+    if(!clean(D.name)) return err.replaceChildren('Give your event a name.');
+    if(cats.length<5||cats.length>8) return err.replaceChildren('Choose 5 to 8 categories.');
+    if(new Set(cats).size!==cats.length) return err.replaceChildren('Category names must be different.');
+    if(people.length<3) return err.replaceChildren('Add at least 3 team members.');
+    go.disabled=true;
+    const ok=await hostSave({name:clean(D.name),categories:cats,people,stage:'nominate',results:{},date:''});
+    if(ok) S.draft=null; else go.disabled=false;
+  }},'Open nominations →');
+  drawCats(); count();
+  return [card(h('span',{class:'pill g'},'Host · Step 1'),h('h2',{class:'gold',style:'margin-top:8px'},'Set the stage'),h('label',{},'Event name'),nameIn),
+    card(h('h3',{},'Award categories'),h('p',{class:'muted'},'Edit freely. Keep it funny and kind.'),list,countEl,h('div',{class:'row',style:'margin-top:8px'},add,reset),h('hr',{style:'border:0;border-top:1px solid rgba(233,185,73,.2);margin:16px 0'}),h('label',{},'Or let AI tailor them to your team'),team,h('div',{class:'row'},aiBtn,aiNote)),
+    card(h('h3',{},'Team names'),h('p',{class:'muted'},'Everyone picks their own name from this list.'),ppl),err,go];
+}
+function hostReview(ev){
+  const out=[]; const nominators=new Set(S.noms.map(n=>n.by)).size;
+  out.push(card(h('h2',{class:'gold'},'Review nominations'),h('p',{class:'muted'},`${S.noms.length} nominations from ${nominators} of ${ev.people.length} people. Nominators’ names are not shown. Remove anything unkind.`)));
+  ev.categories.forEach((cat,i)=>{
+    const ns=S.noms.filter(n=>n.cat===i).sort((a,b)=>a.t-b.t);
+    out.push(card(h('h3',{class:'gold'},cat),ns.length?ns.map(n=>h('div',{class:'reason'},h('div',{class:'row'},h('div',{class:'grow'},h('b',{},n.nominee),' — “',n.reason,'”'),h('button',{class:'red sm',onclick:async()=>{await sb.rpc('host_delete_nom',{code:S.code,nid:n.id});refresh();}},'Remove')))):h('p',{class:'muted'},'No nominations yet.')));
+  });
+  const thin=ev.categories.filter((_,i)=>new Set(S.noms.filter(n=>n.cat===i).map(n=>n.nominee)).size<2);
+  if(thin.length) out.push(h('p',{class:'err'},'Heads up: these need at least 2 different nominees for a real contest: '+thin.join(', ')));
+  out.push(h('button',{class:'red',onclick:()=>hostSave({stage:'vote'})},'🎟  Open voting'));
+  return out;
+}
+function hostVoting(ev){
+  const out=[card(h('h2',{class:'gold'},'Voting is open'),h('p',{class:'muted'},'Votes are anonymous. You only see totals. Total ballots so far: '+(S.voteTotal||0)))];
+  ev.categories.forEach((cat,i)=>{const v=S.votes.filter(x=>x.cat===i).length;out.push(card(h('b',{},cat),h('div',{class:'bar'},h('i',{style:'width:'+Math.min(100,v/ev.people.length*100)+'%'})),h('span',{class:'muted'},`${v} of ${ev.people.length} votes`)));});
+  out.push(h('div',{class:'row'},h('button',{class:'ghost',onclick:()=>hostSave({stage:'nominate'})},'← Back to nominations'),h('button',{class:'red',onclick:()=>hostSave({stage:'reveal',date:new Date().toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'})})},'🏆 Close voting & go to reveal')));
+  return out;
+}
+function hostReveal(ev){
+  const res=ev.results||{}; const n=Object.keys(res).length;
+  const out=[card(h('h2',{class:'gold'},'Awards night!'),h('p',{class:'muted'},'Open on the big screen. Click or press Space to advance; a drumroll builds before each winner.'),
+    h('div',{class:'row'},h('button',{class:'red',onclick:()=>startReveal(0)},n?'▶ Replay from start':'▶ Start the show'),n&&n<ev.categories.length?h('button',{class:'ghost',onclick:()=>startReveal(Math.max(...Object.keys(res).map(Number))+1)},'Continue where we left off'):null))];
+  if(n) out.push(card(h('h3',{},'Certificates'),h('p',{class:'muted'},'Open one, then press Ctrl/Cmd + P → Save as PDF.'),Object.keys(res).sort((a,b)=>a-b).flatMap(k=>res[k].winners.map((w,wi)=>h('div',{class:'row',style:'margin:6px 0'},h('div',{class:'grow'},h('b',{class:'gold'},w),h('div',{class:'muted'},ev.categories[k])),h('button',{class:'sm',onclick:()=>openCert(+k,wi)},'Certificate'))))));
+  out.push(h('button',{class:'ghost sm',onclick:()=>hostSave({stage:'vote'})},'← Back to voting'));
+  return out;
+}
+
+// ---------- tally ----------
+function tally(i){
+  const cnt={}; const valid=new Set(S.noms.filter(n=>n.cat===i).map(n=>n.nominee));
+  S.votes.filter(v=>v.cat===i&&valid.has(v.nominee)).forEach(v=>cnt[v.nominee]=(cnt[v.nominee]||0)+1);
+  const max=Math.max(0,...Object.values(cnt));
+  const winners=max?Object.keys(cnt).filter(k=>cnt[k]===max).sort():[];
+  const reasons={}; winners.forEach(w=>reasons[w]=S.noms.filter(n=>n.cat===i&&n.nominee===w).map(n=>n.reason));
+  return {winners,count:max,reasons};
+}
+
+// ---------- reveal show ----------
+const R=$('#reveal'); let audio=null,R_i=0,R_phase='intro',R_data=null,busyR=false;
+function ac(){try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();}catch(e){}return audio;}
+function drumroll(sec){const a=ac();if(!a)return;const t0=a.currentTime;for(let k=0;k<sec*18;k++){const t=t0+(k/(sec*18))**0.8*sec;const o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(55,t+.08);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.15+.35*(k/(sec*18)),t+.005);g.gain.exponentialRampToValueAtTime(.001,t+.12);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.14);}}
+function fanfare(){const a=ac();if(!a)return;[523,659,784,1047,1319].forEach((f,k)=>{const t=a.currentTime+k*.11,o=a.createOscillator(),g=a.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.12,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.9);o.connect(g).connect(a.destination);o.start(t);o.stop(t+1);});}
+async function startReveal(i){ await refresh(); R_i=i;R_phase='intro';R.classList.add('on');ac();drawR();document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{}); }
+function closeReveal(){R.classList.remove('on');stopConfetti();try{document.fullscreenElement&&document.exitFullscreen();}catch(e){} refresh();}
+function drawR(){
+  const ev=S.ev,cat=ev.categories[R_i];
+  const kids=[h('div',{class:'spot'}),h('div',{class:'rtop'},h('button',{class:'ghost sm',onclick:e=>{e.stopPropagation();closeReveal();}},'✕ Exit'))];
+  const st=h('div',{class:'stage'});
+  if(R_phase==='intro'){
+    st.append(h('div',{class:'cat pop'},`Award ${R_i+1} of ${ev.categories.length}`),h('div',{class:'big gold pop',style:'animation-delay:.2s'},cat),h('div',{class:'meta'},'And the award goes to…'));
+    kids.push(st,h('div',{class:'hint'},'Click or press Space for the drumroll'));
+  }else if(R_phase==='drum'){
+    st.append(h('div',{class:'cat'},cat),h('div',{class:'drum'},'🥁'),h('div',{class:'meta'},'Drumroll please…')); kids.push(st);
+  }else{
+    const d=R_data;
+    if(!d.winners.length) st.append(h('div',{class:'cat'},cat),h('div',{class:'big gold pop'},'No votes!'),h('div',{class:'meta'},'A mystery category — everyone is a winner in spirit.'));
+    else st.append(h('div',{class:'cat pop'},cat+(d.winners.length>1?' — it’s a tie!':'')),h('div',{class:'big gold pop',style:'font-size:clamp(46px,'+(d.winners.length>1?7:10)+'vw,170px)'},d.winners.join('  ✦  ')),h('div',{class:'meta'},`🏆 ${d.count} vote${d.count>1?'s':''}${d.winners.length>1?' each':''}`),h('div',{class:'cite pop gold',style:'animation-delay:.6s'},...(d.citation||'').split('\n').flatMap((l,k)=>[k?h('br'):null,l])),d.topReason?h('div',{class:'why pop',style:'animation-delay:1s'},'Nominated for: “'+d.topReason+'”'):null);
+    kids.push(st,h('div',{class:'hint'},R_i<ev.categories.length-1?'Click or press Space for the next award':'Click or press Space to finish'));
+  }
+  R.replaceChildren(...kids);
+}
+async function citation(cat,winners,reasons){
+  const fallback=`${winners.join(' & ')} ${winners.length>1?'have':'has'} earned “${cat}” with flair and heart.\nThe team’s verdict: absolutely well deserved!`;
+  try{
+    const t=await ai({kind:'cite',cat,winners,reasons:winners.flatMap(w=>(reasons[w]||[]).slice(0,6))});
+    const lines=t.split('\n').map(s=>s.replace(/^["“\s]+|["”\s]+$/g,'')).filter(Boolean).slice(0,2);
+    return lines.length===2?lines.join('\n'):fallback;
+  }catch(e){return fallback;}
+}
+async function advance(){
+  if(!R.classList.contains('on')||busyR) return;
+  const ev=S.ev;
+  if(R_phase==='intro'){
+    busyR=true;S.busyReveal=true;R_phase='drum';drawR();drumroll(4.2);
+    const t=tally(R_i),cat=ev.categories[R_i];
+    const cp=t.winners.length?citation(cat,t.winners,t.reasons):Promise.resolve('');
+    await new Promise(r=>setTimeout(r,4300));
+    const cit=await cp;
+    const topReason=t.winners.length?(t.reasons[t.winners[0]]||[]).slice().sort((a,b)=>b.length-a.length)[0]:'';
+    R_data={...t,citation:cit,topReason};
+    R_phase='win';drawR();if(t.winners.length){fanfare();confetti();}
+    const results={...(S.ev.results||{}),[R_i]:{winners:t.winners,count:t.count,citation:cit,topReason}};
+    S.ev.results=results;
+    sb.rpc('host_save',{code:S.code,patch:{results}});
+    busyR=false;
+  }else{
+    stopConfetti();
+    if(R_i<ev.categories.length-1){R_i++;R_phase='intro';drawR();}
+    else{S.busyReveal=false;closeReveal();}
+  }
+}
+R.addEventListener('click',advance);
+document.addEventListener('keydown',e=>{if(R.classList.contains('on')){if(e.key===' '||e.key==='Enter'||e.key==='ArrowRight'){e.preventDefault();advance();}else if(e.key==='Escape')closeReveal();}});
+const cv=$('#confetti'),cx=cv.getContext('2d');let parts=[],raf=null;
+function confetti(){cv.width=innerWidth;cv.height=innerHeight;parts=[];const cols=['#e9b949','#fff1b8','#c2152f','#ffffff','#ff6b81','#a87a1a'];for(let k=0;k<260;k++)parts.push({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.6,w:6+Math.random()*9,h:10+Math.random()*10,vx:(Math.random()-.5)*4,vy:2+Math.random()*5,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:cols[k%cols.length]});cancelAnimationFrame(raf);const t0=performance.now();(function loop(t){cx.clearRect(0,0,cv.width,cv.height);let alive=0;parts.forEach(p=>{p.x+=p.vx+Math.sin(p.y/40);p.y+=p.vy;p.r+=p.vr;if(p.y<cv.height+30)alive++;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore();});if(alive&&t-t0<9000)raf=requestAnimationFrame(loop);else cx.clearRect(0,0,cv.width,cv.height);})(t0);}
+function stopConfetti(){cancelAnimationFrame(raf);cx.clearRect(0,0,cv.width,cv.height);}
+
+// ---------- certificate ----------
+function openCert(c,w){S.cert={cat:c,w};try{location.hash='cert-'+c+'-'+w;}catch(e){}render();}
+window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#cert-')){const[,c,w]=location.hash.split('-');S.cert={cat:+c,w:+w||0};}else S.cert=null;rr();});
+function renderCert(){
+  const ev=S.ev; app.className='wide';
+  if(!ev){app.replaceChildren(card(h('p',{class:'muted'},'Loading certificate…')));return;}
+  const r=(ev.results||{})[S.cert.cat],name=r&&r.winners[S.cert.w];
+  const back=h('div',{class:'noprint',style:'text-align:center'},h('button',{class:'ghost sm',onclick:()=>{S.cert=null;history.replaceState(null,'',location.pathname);rr();}},'← Back'),' ',h('button',{class:'sm',onclick:()=>window.print()},'🖨 Print / Save as PDF'),h('p',{class:'muted'},'In the print window choose “Save as PDF”, landscape, with background graphics on.'));
+  if(!name){app.replaceChildren(card(h('p',{class:'muted'},'This certificate isn’t ready yet.')),back);return;}
+  const date=ev.date||new Date().toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'});
+  const cert=h('div',{class:'cert'},
+    h('span',{class:'corner',style:'left:3.2%;top:2.5%'},'✦'),h('span',{class:'corner',style:'right:3.2%;top:2.5%'},'✦'),h('span',{class:'corner',style:'left:3.2%;bottom:2.5%'},'✦'),h('span',{class:'corner',style:'right:3.2%;bottom:2.5%'},'✦'),
+    h('div',{class:'k'},ev.name),h('div',{class:'script'},'Certificate of Excellence'),h('div',{class:'script',style:'margin-top:2%'},'proudly presented to'),h('div',{class:'nm'},name),h('div',{class:'script'},'for being'),h('h2',{},ev.categories[S.cert.cat]),
+    h('div',{class:'ct'},...(r.citation||'').split('\n').flatMap((l,k)=>[k?h('br'):null,l])),
+    h('div',{class:'ft'},date+' · '+r.count+' vote'+(r.count===1?'':'s')+' from your colleagues'),h('div',{class:'seal'},'★'));
+  app.replaceChildren(back,cert);
+}
+})();
+</script>
+</body>
+</html>
