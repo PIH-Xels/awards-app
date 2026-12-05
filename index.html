@@ -159,15 +159,6 @@ async function refresh(){
 const revealOn = () => $('#reveal').classList.contains('on');
 async function hostSave(patch){ const r = await sb.rpc('host_save',{code:S.code,patch}); if(r.error||!r.data){S.msg='Save failed — wrong host passcode or network problem.';render();return false;} await refresh(); return true; }
 
-// ---------- boot ----------
-let ses = (await sb.auth.getSession()).data.session;
-if (!ses) { const r = await sb.auth.signInAnonymously(); if(r.error){ app.replaceChildren(brand(),card(h('h2',{},'Almost there'),h('p',{class:'err'},'Anonymous sign-in is off. In Supabase: Authentication → Sign In / Providers → enable “Allow anonymous sign-ins”.'))); return; } ses=r.data.session; }
-S.uid = ses.user.id;
-try { const c=sessionStorage.getItem('hostcode'); if(c && (await sb.rpc('host_check',{code:c})).data){ S.code=c; S.host=true; } } catch(e){}
-if (location.hash.startsWith('#cert-')) { const [,c,w]=location.hash.split('-'); S.cert={cat:+c,w:+w||0}; }
-await refresh();
-setInterval(()=>{ if(!document.hidden && !revealOn() && !S.busyReveal) refresh().catch(()=>{}); }, 5000);
-
 // ---------- render ----------
 function render(){
   const a=document.activeElement;
@@ -446,6 +437,16 @@ function renderCert(){
     h('div',{class:'ft'},date+' · '+r.count+' vote'+(r.count===1?'':'s')+' from your colleagues'),h('div',{class:'seal'},'★'));
   app.replaceChildren(back,cert);
 }
+// ---------- boot ----------
+let ses = (await sb.auth.getSession()).data.session;
+if (!ses) { const r = await sb.auth.signInAnonymously(); if(r.error){ app.replaceChildren(brand(),card(h('h2',{},'Almost there'),h('p',{class:'err'},'Anonymous sign-in is off. In Supabase: Authentication → Sign In / Providers → enable “Allow anonymous sign-ins”.'))); return; } ses=r.data.session; }
+S.uid = ses.user.id;
+try { const c=sessionStorage.getItem('hostcode'); if(c && (await sb.rpc('host_check',{code:c})).data){ S.code=c; S.host=true; } } catch(e){}
+if (location.hash.startsWith('#cert-')) { const [,c,w]=location.hash.split('-'); S.cert={cat:+c,w:+w||0}; }
+await refresh();
+setInterval(()=>{ if(!document.hidden && !revealOn() && !S.busyReveal) refresh().catch(()=>{}); }, 5000);
+
+
 })();
 </script>
 </body>
