@@ -122,6 +122,7 @@ function h(tag, props, ...kids){
 
 const STARTERS = ['Most likely to reply-all','Chai break champion','Best excuse for a late meeting','Meeting MVP','Calm in chaos','Best desk snacks'];
 const S = { uid:null, host:false, code:'', ev:null, noms:[], votes:[], me:null, voted:{}, pick:{}, mode:null, draft:null, msg:'', loaded:false, cert:null, hostLogin:false };
+let pending=false;
 const clean = s => String(s||'').replace(/\s+/g,' ').trim();
 const eligible = idx => { const set=new Set(); for(const n of S.noms) if(n.cat===idx) set.add(n.nominee); return [...set].filter(n=>n!==S.me).sort(); };
 
@@ -168,7 +169,6 @@ await refresh();
 setInterval(()=>{ if(!document.hidden && !revealOn() && !S.busyReveal) refresh().catch(()=>{}); }, 5000);
 
 // ---------- render ----------
-let pending=false;
 function render(){
   const a=document.activeElement;
   if (a && app.contains(a) && /INPUT|TEXTAREA|SELECT/.test(a.tagName) && !S.forceRender){ pending=true; return; }
